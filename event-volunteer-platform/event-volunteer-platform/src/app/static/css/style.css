@@ -1,0 +1,5 @@
+/* Event and Volunteer Platform - plain CSS, mobile-first */
+:root { --primary: #6a3d9a; --bg: #fafafa; --text: #222; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
