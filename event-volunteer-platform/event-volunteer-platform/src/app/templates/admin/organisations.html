@@ -1,5 +1,80 @@
 {% extends "base.html" %}
-{% block title %}admin/organisations{% endblock %}
+{% block title %}Admin / Organisations{% endblock %}
 {% block content %}
-  <h1>admin/organisations</h1>
+
+<h1>Organisations</h1>
+<p>Approve or reject organisations that want to join CommunityConnect.</p>
+
+<div style="display:flex; gap:15px; flex-wrap:wrap; margin:15px 0;">
+    <div style="background:white; border-radius:20px; padding:20px; flex:1; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color:#6A1B9A;">{{ total }}</h2><p>Total Organisations</p>
+    </div>
+    <div style="background:white; border-radius:20px; padding:20px; flex:1; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color:#2E7D32;">{{ approved }}</h2><p>Approved</p>
+    </div>
+    <div style="background:white; border-radius:20px; padding:20px; flex:1; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color:#E65100;">{{ pending }}</h2><p>Pending</p>
+    </div>
+    <div style="background:white; border-radius:20px; padding:20px; flex:1; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color:#C62828;">{{ rejected }}</h2><p>Rejected</p>
+    </div>
+</div>
+
+<div style="background:white; border-radius:20px; padding:20px; margin:15px 0;">
+    <h3>Search Organisations</h3>
+    <form method="GET" action="{{ url_for('admin.organisations') }}">
+        <label>Search by name</label><br>
+        <input type="text" name="search" value="{{ request.args.get('search', '') }}" placeholder="e.g. Green City" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0;"><br>
+        <label>Filter by Status</label><br>
+        <select name="status" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0;">
+            <option value="">All Statuses</option>
+            <option value="pending" {% if request.args.get('status')=='pending' %}selected{% endif %}>Pending</option>
+            <option value="approved" {% if request.args.get('status')=='approved' %}selected{% endif %}>Approved</option>
+            <option value="rejected" {% if request.args.get('status')=='rejected' %}selected{% endif %}>Rejected</option>
+        </select><br>
+        <button type="submit" style="background:#6A1B9A; color:white; padding:12px 25px; border-radius:25px; border:none;">Search</button>
+    </form>
+</div>
+
+<div style="background:white; border-radius:20px; padding:20px; margin:15px 0; overflow-x:auto;">
+    <h3>All Organisations ({{ organisations|length }})</h3>
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="border-bottom:2px solid #eee;">
+            <th style="padding:12px; text-align:left;">Organisation</th>
+            <th style="padding:12px; text-align:left;">Contact</th>
+            <th style="padding:12px; text-align:left;">Email</th>
+            <th style="padding:12px; text-align:left;">Location</th>
+            <th style="padding:12px; text-align:left;">Status</th>
+            <th style="padding:12px; text-align:left;">Actions</th>
+        </tr>
+        {% for org in organisations %}
+        <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:12px;"><b>{{ org.name }}</b><br><small>{{ org.category }}</small></td>
+            <td style="padding:12px;">{{ org.contact }}</td>
+            <td style="padding:12px;">{{ org.email }}</td>
+            <td style="padding:12px;">{{ org.location }}</td>
+            <td style="padding:12px;"><span style="padding:5px 12px; border-radius:20px; background:{% if org.status=='Approved' %}#D4EDDA{% elif org.status=='Pending' %}#FFF3CD{% else %}#F8D7DA{% endif %};">{{ org.status }}</span></td>
+            <td style="padding:12px;">
+                {% if org.status == 'Pending' %}
+                <form method="POST" action="{{ url_for('admin.approve_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" style="background:#2E7D32; color:white; padding:8px 15px; border-radius:20px; border:none;">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('admin.reject_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" style="background:#C62828; color:white; padding:8px 15px; border-radius:20px; border:none;">Reject</button>
+                </form>
+                {% else %}
+                <span>No action needed</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="padding:20px; text-align:center;">No organisations found.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<p><a href="/admin" style="background:#6A1B9A; color:white; padding:12px 25px; border-radius:25px; text-decoration:none;">Back to Admin Dashboard</a></p>
+
 {% endblock %}
