@@ -12,3 +12,104 @@ def index():
 @bp.route("/about")
 def about():
     return render_template("about.html")
+
+
+@bp.route("/events")
+def events():
+    return render_template("events.html")
+
+
+@bp.route("/events/<int:event_id>")
+def event_detail(event_id):
+    return render_template("event_detail.html", event_id=event_id)
+
+
+@bp.route("/calendar")
+def calendar():
+    return render_template("calendar.html")
+
+
+@bp.route("/login")
+def login():
+    return render_template("login.html")
+
+
+@bp.route("/register/volunteer")
+def register_volunteer():
+    return render_template("register_volunteer.html")
+
+
+@bp.route("/register/organiser")
+def register_organiser():
+    return render_template("register_organiser.html")
+
+
+@bp.route("/reset-password")
+def reset_password():
+    return render_template("reset_password.html")
+
+
+@bp.route("/profile")
+def profile():
+    return render_template("profile.html")
+
+
+@bp.route("/my-events")
+def my_events():
+    return render_template("my_events.html")
+
+
+@bp.route("/my-hours")
+def my_hours():
+    return render_template("my_hours.html")
+
+
+@bp.route("/notifications")
+def notifications():
+    return render_template("notifications.html")
+
+
+@bp.route("/organiser")
+def organiser_dashboard():
+    return render_template("organiser/dashboard.html")
+
+
+@bp.route("/organiser/events/new")
+@bp.route("/organiser/events/<int:event_id>/edit")
+def organiser_event_form(event_id=None):
+    return render_template("organiser/event_form.html", event_id=event_id)
+
+
+@bp.route("/organiser/events/<int:event_id>/signups")
+def organiser_signups(event_id):
+    return render_template("organiser/signups.html", event_id=event_id)
+
+
+@bp.route("/organiser/events/<int:event_id>/attendance")
+def organiser_attendance(event_id):
+    return render_template("organiser/attendance.html", event_id=event_id)
+
+
+@bp.route("/organiser/report")
+def organiser_report():
+    return render_template("organiser/report.html")
+
+
+@bp.route("/admin")
+def admin_dashboard():
+    return render_template("admin/dashboard.html")
+
+
+@bp.route("/admin/organisations")
+def admin_organisations():
+    return render_template("admin/organisations.html")
+
+
+@bp.route("/admin/categories")
+def admin_categories():
+    return render_template("admin/categories.html")
+
+
+@bp.route("/admin/report")
+def admin_report():
+    return render_template("admin/report.html")
