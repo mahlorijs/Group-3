@@ -12,7 +12,18 @@ organisations_list = [
 
 @bp.route('/admin')
 def dashboard():
-    return render_template('admin/dashboard.html')
+    total_orgs = len(organisations_list)
+    approved_orgs = len([o for o in organisations_list if o['status'] == 'Approved'])
+    pending_orgs = len([o for o in organisations_list if o['status'] == 'Pending'])
+    rejected_orgs = len([o for o in organisations_list if o['status'] == 'Rejected'])
+    pending_list = [o for o in organisations_list if o['status'] == 'Pending'][:3]
+
+    return render_template('admin/dashboard.html',
+                           total=total_orgs,
+                           approved=approved_orgs,
+                           pending=pending_orgs,
+                           rejected=rejected_orgs,
+                           pending_list=pending_list)
 
 @bp.route('/admin/organisations')
 def organisations():
