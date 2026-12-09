@@ -3,3 +3,96 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    margin: 10px;
+}
+
+
+
+.logo {
+    color: #5936a5;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+.navbar a {
+    text-decoration: none;
+    color: #29243c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+
+.navbar a.active {
+    color: #7655c8;
+}
+
+
+.navbar .search-icon {
+    font-size: 22px;
+    color: #5936a5;
+}
+
+
+.navbar .login-btn {
+    background-color: #7655c8;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+
+
+.hero {
+    background-color: #f3eaff;
+    padding: 80px 60px;
+    text-align: center;
+    min-height: 350px;
+    border-radius: 12px;
+}
+
+
+.hero h1 {
+    font-size: 42px;
+    color: #29213d;
+    margin-bottom: 20px;
+}
+
+
+.hero p {
+    font-size: 18px;
+    color: #555555;
+    margin-bottom: 30px;
+}
+
+
+.hero-btn {
+    display: inline-block;
+    background-color: #7545c8;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
