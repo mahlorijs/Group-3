@@ -3,3 +3,28 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+
+/* ===== ADMIN - Onthathile ===== */
+.admin-stats { display:flex; gap:15px; flex-wrap:wrap; margin:15px 0; }
+.stat-card { background:white; border-radius:20px; padding:20px; flex:1; min-width:160px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.stat-card h2 { margin:0; color:var(--primary); font-size:2rem; }
+.stat-card p { margin:5px 0; }
+.stat-card a { color:var(--primary); font-weight:600; }
+.card { background:white; border-radius:20px; padding:20px; margin:15px 0; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.card h3 { margin-top:0; }
+.admin-table { width:100%; border-collapse:collapse; }
+.admin-table th, .admin-table td { padding:12px; text-align:left; border-bottom:1px solid #eee; }
+.admin-table th { border-bottom:2px solid #eee; }
+.input { width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0; font-family:inherit; }
+.select { width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0; font-family:inherit; }
+.btn { display:inline-block; padding:12px 25px; border-radius:25px; border:none; cursor:pointer; text-decoration:none; font-family:inherit; font-size:1rem; }
+.btn-primary { background:var(--primary); color:white; }
+.btn-approve { background:#2E7D32; color:white; padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.btn-reject { background:#C62828; color:white; padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.btn-ghost { background:#EDE7F6; color:var(--primary); padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.badge { padding:5px 12px; border-radius:20px; font-size:0.9rem; }
+.badge-pending { background:#FFF3CD; }
+.badge-approved { background:#D4EDDA; }
+.badge-rejected { background:#F8D7DA; }
+.table-wrap { overflow-x:auto; }
+@media (max-width: 600px) { .admin-stats { flex-direction:column; } .stat-card { min-width:100%; } }
