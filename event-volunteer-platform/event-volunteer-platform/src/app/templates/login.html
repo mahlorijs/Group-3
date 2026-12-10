@@ -1,5 +1,80 @@
 {% extends "base.html" %}
 {% block title %}login{% endblock %}
 {% block content %}
-  <h1>login</h1>
+  <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-heart">♥</span>
+            CommunityConnect
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/events">Events</a>
+            <a href="/about">About</a>
+            <a href="/calendar">Calendar</a>
+            <a href="#">⌕</a>
+            <a href="/login" class="nav-login">Login</a>
+        </nav>
+
+    </header>
+
+    <main class="login-page">
+
+      
+        <section class="login-illustration">
+
+            <div class="purple-cloud"></div>
+
+            <div class="laptop">
+
+                <div class="laptop-screen">
+                    <span>♥</span>
+                </div>
+
+                <div class="laptop-base"></div>
+
+            </div>
+
+            <div class="small-heart heart-one">♡</div>
+            <div class="small-heart heart-two">♡</div>
+
+        </section>
+
+
+  
+        <section class="login-card">
+
+            <h1>Login</h1>
+
+            <p class="welcome">Welcome back!</p>
+
+            <form action="#" method="POST">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="/register">Register</a>
+            </p>
+
+        </section>
+
+    </main>
 {% endblock %}

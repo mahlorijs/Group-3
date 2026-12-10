@@ -1,5 +1,8 @@
 """Guest pages: home, about."""
-from flask import Blueprint, render_template
+import calendar as calendar_utils
+from datetime import date
+
+from flask import Blueprint, abort, render_template, request
 
 bp = Blueprint("main", __name__)
 
@@ -26,7 +29,56 @@ def event_detail(event_id):
 
 @bp.route("/calendar")
 def calendar():
-    return render_template("calendar.html")
+    today = date.today()
+    try:
+        year = int(request.args.get("year", today.year))
+        month = int(request.args.get("month", today.month))
+    except ValueError:
+        abort(400, description="Year and month must be integers.")
+
+    if not 1 <= year <= 9999 or not 1 <= month <= 12:
+        abort(400, description="Year or month is out of range.")
+
+    selected_day = request.args.get("day")
+    if selected_day is not None:
+        try:
+            selected_day = int(selected_day)
+        except ValueError:
+            abort(400, description="Day must be an integer.")
+        if not 1 <= selected_day <= calendar_utils.monthrange(year, month)[1]:
+            abort(400, description="Day is out of range for this month.")
+
+    if month == 1:
+        prev_year, prev_month = (year - 1, 12) if year > 1 else (year, month)
+    else:
+        prev_year, prev_month = year, month - 1
+
+    if month == 12:
+        next_year, next_month = (year + 1, 1) if year < 9999 else (year, month)
+    else:
+        next_year, next_month = year, month + 1
+
+    month_name = calendar_utils.month_name[month]
+    event_date = (
+        f"{month_name} {selected_day}, {year}"
+        if selected_day is not None
+        else "Select a date"
+    )
+
+    return render_template(
+        "calendar.html",
+        year=year,
+        month=month,
+        month_name=month_name,
+        prev_year=prev_year,
+        prev_month=prev_month,
+        next_year=next_year,
+        next_month=next_month,
+        weekdays=list(calendar_utils.day_abbr),
+        month_days=calendar_utils.monthcalendar(year, month),
+        selected_day=selected_day,
+        event_date=event_date,
+    )
 
 
 @bp.route("/login")

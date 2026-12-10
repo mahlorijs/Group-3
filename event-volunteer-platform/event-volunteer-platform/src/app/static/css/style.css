@@ -4,6 +4,10 @@
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 
+/* ==========================
+   home PAGE STYLING
+========================== */
+
 
 .site-header {
     display: flex;
@@ -146,6 +150,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     font-size: 16px;
     line-height: 1.6;
 }
+/* ==========================
+   END OF HOME PAGE STYLING
+========================== */
+
+/* ==========================
+   EVENT PAGE STYLING
+========================== */
 
 .logo {
     display: flex;
@@ -259,4 +270,554 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     z-index: 0;
 }
 
+/* ==========================
+END OF EVENT PAGE STYLING
+========================== */
 
+
+
+/* =================================
+   COMMUNITYCONNECT CALENDAR
+================================= */
+
+.event-calendar-page {
+    min-height: 570px;
+    padding: 65px 35px 90px;
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 0.65fr;
+    gap: 25px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #f9f4ff 50%,
+        #eee2ff 100%
+    );
+}
+
+/* LEFT INTRODUCTION */
+
+.calendar-intro {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+}
+
+.calendar-intro h1 {
+    font-size: 32px;
+    color: #492477;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.calendar-intro p {
+    font-size: 15px;
+    color: #555;
+}
+
+.heart-decoration {
+    color: #a66be8;
+    font-size: 90px;
+    margin-top: 45px;
+    padding-left: 45px;
+}
+
+/* MAIN CALENDAR */
+
+.calendar-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 17px;
+    box-shadow: 0 7px 25px rgba(91, 47, 143, 0.13);
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.calendar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-top h2 {
+    font-size: 19px;
+    color: #4c287e;
+    font-weight: 700;
+}
+
+.month-arrow {
+    text-decoration: none;
+    color: #7544b8;
+    font-size: 27px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.month-arrow:hover {
+    background: #eee3ff;
+    color: #482078;
+}
+
+/* CALENDAR GRID */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    color: #633b99;
+    font-size: 12px;
+    font-weight: 700;
+    padding-bottom: 12px;
+}
+
+.calendar-day,
+.calendar-empty {
+    height: 35px;
+}
+
+.calendar-day {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #37313f;
+    border: 1px solid #eee8f5;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.calendar-day:hover {
+    background: #eadcff;
+    color: #512681;
+    border-color: #b995e8;
+}
+
+.active-day {
+    background: #8554bd;
+    color: white;
+    border-color: #8554bd;
+}
+
+.active-day:hover {
+    background: #7140a8;
+    color: white;
+}
+
+/* VIEW ALL EVENTS */
+
+.calendar-footer {
+    text-align: center;
+    margin-top: 17px;
+}
+
+.all-events-link {
+    color: #7846b4;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* RIGHT EVENT CARD */
+
+.event-preview {
+    background: #f0e3ff;
+    border-radius: 15px;
+    padding: 18px 14px;
+    color: #4d287c;
+    box-shadow: 0 5px 16px rgba(91, 47, 143, 0.10);
+    position: relative;
+    z-index: 2;
+}
+
+.event-icon {
+    font-size: 23px;
+    color: #9a66d1;
+}
+
+.event-preview h3 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.event-preview p {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.event-description {
+    color: #6b587e;
+    line-height: 1.5;
+}
+
+.view-event-button {
+    display: inline-block;
+    background: #8050bd;
+    color: white;
+    padding: 9px 13px;
+    text-decoration: none;
+    font-size: 11px;
+    border-radius: 20px;
+    margin-top: 8px;
+    transition: 0.2s;
+}
+
+.view-event-button:hover {
+    background: #613394;
+}
+
+/* PURPLE DECORATIVE WAVES */
+
+.event-calendar-page::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 110px;
+    background: #e6d1ff;
+    border-radius: 50% 50% 0 0;
+    bottom: -65px;
+    left: -30px;
+    transform: rotate(-10deg);
+}
+
+.event-calendar-page::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 100px;
+    background: #b88ae8;
+    border-radius: 50% 50% 0 0;
+    bottom: -75px;
+    right: -30px;
+    transform: rotate(5deg);
+}
+
+.purple-wave {
+    position: absolute;
+    height: 45px;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        #e1c7ff,
+        #9d6bd2,
+        #d5b5fa
+    );
+    clip-path: polygon(
+        0 65%, 15% 45%, 30% 80%,
+        45% 45%, 60% 75%, 75% 35%,
+        90% 65%, 100% 40%, 100% 100%, 0 100%
+    );
+    z-index: 1;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .event-calendar-page {
+        grid-template-columns: 1fr;
+        padding: 35px 20px 80px;
+    }
+
+    .heart-decoration {
+        margin-top: 10px;
+    }
+
+    .calendar-box {
+        width: 100%;
+    }
+
+    .event-preview {
+        width: auto;
+    }
+}
+
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7ff;
+    color: #29134e;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    box-shadow: 0 2px 12px rgba(90, 50, 130, 0.06);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: #492477;
+}
+
+.logo-heart {
+    color: #8246c1;
+    font-size: 27px;
+    margin-right: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #30243d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #8046bd;
+}
+
+nav .nav-login {
+    background: #5521a5;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+}
+
+
+/* MAIN LOGIN PAGE */
+
+.login-page {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    padding: 35px 45px;
+    background: linear-gradient(
+        120deg,
+        #fbf8ff,
+        #f0e4ff
+    );
+}
+
+
+/* LEFT ILLUSTRATION */
+
+.login-illustration {
+    height: 390px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.purple-cloud {
+    position: absolute;
+    width: 85%;
+    height: 230px;
+    background: #e5d3ff;
+    border-radius: 50%;
+    opacity: 0.8;
+    transform: rotate(-8deg);
+}
+
+
+/* LAPTOP */
+
+.laptop {
+    position: relative;
+    z-index: 2;
+    width: 270px;
+    margin-top: 35px;
+}
+
+.laptop-screen {
+    width: 195px;
+    height: 145px;
+    margin: auto;
+    background: linear-gradient(135deg, #e9d9ff, white);
+    border: 9px solid #47217f;
+    border-radius: 12px 12px 5px 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 15px rgba(55, 25, 100, 0.2);
+}
+
+.laptop-screen span {
+    font-size: 65px;
+    color: #a16bd7;
+    text-shadow: 2px 3px 5px #b995e9;
+}
+
+.laptop-base {
+    width: 270px;
+    height: 18px;
+    background: linear-gradient(
+        #8e6ac1,
+        #47217f
+    );
+    border-radius: 3px 3px 18px 18px;
+    margin-top: 3px;
+    transform: perspective(100px) rotateX(12deg);
+}
+
+
+/* DECORATIVE HEARTS */
+
+.small-heart {
+    position: absolute;
+    color: #9860d2;
+    font-size: 45px;
+    z-index: 3;
+}
+
+.heart-one {
+    bottom: 20px;
+    left: 10px;
+}
+
+.heart-two {
+    top: 120px;
+    right: 20px;
+}
+
+
+/* LOGIN CARD */
+
+.login-card {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(75, 35, 120, 0.12);
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+    text-align: center;
+}
+
+.login-card h1 {
+    font-size: 32px;
+    color: #32145f;
+    margin-bottom: 7px;
+}
+
+.welcome {
+    font-size: 19px;
+    color: #45305e;
+    margin-bottom: 20px;
+}
+
+
+/* INPUT FIELDS */
+
+.login-card input {
+    width: 100%;
+    height: 43px;
+    border: 1px solid #d8d0e3;
+    border-radius: 9px;
+    padding: 0 13px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #8752c1;
+    box-shadow: 0 0 5px #ddc6f6;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-card button {
+    width: 100%;
+    height: 43px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(
+        90deg,
+        #5420a5,
+        #783bc0
+    );
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: #41147e;
+}
+
+
+/* REGISTER LINK */
+
+.register-text {
+    font-size: 13px;
+    margin-top: 17px;
+    color: #30243d;
+}
+
+.register-text a {
+    color: #7540b5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        padding: 15px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .login-page {
+        grid-template-columns: 1fr;
+        padding: 25px 15px;
+    }
+
+    .login-illustration {
+        height: 280px;
+    }
+
+    .login-card {
+        max-width: 100%;
+    }
+}
