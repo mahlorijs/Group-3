@@ -1,5 +1,83 @@
 {% extends "base.html" %}
 {% block title %}notifications{% endblock %}
 {% block content %}
-  <h1>notifications</h1>
+  <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-heart">♥</span>
+            CommunityConnect
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/events">Events</a>
+            <a href="/about">About</a>
+            <a href="/calendar">Calendar</a>
+            <a href="#" class="notification-nav">Notifications</a>
+            <a href="#">⌕</a>
+            <a href="/login" class="login-button">Login</a>
+        </nav>
+
+    </header>
+
+    <main class="notifications-page">
+
+        <section class="notifications-container">
+
+          
+            <div class="notifications-heading">
+                <h1>Notifications</h1>
+                <p>Your latest updates.</p>
+            </div>
+
+
+          
+            <div class="notification-item">
+
+                <div class="notification-icon">
+                    ♟
+                </div>
+
+                <div class="notification-message">
+                    <p>You've been registered for Community Food Drive</p>
+                </div>
+
+                <span class="notification-time">2h ago</span>
+
+            </div>
+
+            <div class="notification-item">
+
+                <div class="notification-icon">
+                    ♟
+                </div>
+
+                <div class="notification-message">
+                    <p>Your hours have been updated</p>
+                </div>
+
+                <span class="notification-time">1d ago</span>
+
+            </div>
+
+
+      
+            <div class="notification-item">
+
+                <div class="notification-icon">
+                    ♟
+                </div>
+
+                <div class="notification-message">
+                    <p>New event: School Clean-Up</p>
+                </div>
+
+                <span class="notification-time">2d ago</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
 {% endblock %}
