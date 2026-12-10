@@ -1,5 +1,32 @@
 {% extends "base.html" %}
-{% block title %}admin/categories{% endblock %}
+{% block title %}Admin - Categories{% endblock %}
 {% block content %}
-  <h1>admin/categories</h1>
+<h1>Manage Categories</h1>
+<p>Categories help volunteers find events they care about.</p>
+
+<div class="card">
+  <h3>Add New Category</h3>
+  <form method="POST" action="/admin/categories/add">
+    <label>Category Name</label>
+    <input type="text" name="name" placeholder="e.g. Animal Welfare" required>
+    <label>Description</label>
+    <input type="text" name="description" placeholder="What is this category about?">
+    <button class="btn" type="submit">Add Category</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>All Categories ({{ categories|length }})</h3>
+  {% for cat in categories %}
+  <div style="border-bottom:1px solid #eee; padding:10px 0; display:flex; justify-content:space-between;">
+    <div>
+      <b>{{ cat.name }}</b> - {{ cat.description }}<br>
+      <small>{{ cat.events }} events in this category</small>
+    </div>
+    <a href="/admin/categories/delete/{{ cat.id }}" style="color:red;">Delete</a>
+  </div>
+  {% endfor %}
+</div>
+
+<p><a href="/admin/dashboard">← Back to Dashboard</a></p>
 {% endblock %}
