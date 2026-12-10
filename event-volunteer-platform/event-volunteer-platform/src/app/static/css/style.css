@@ -4,145 +4,88 @@
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 
-
-.site-header {
+/* About Us Section */
+.about-section {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    background-color: white;
-    padding: 15px 30px;
-    border-radius: 12px;
-    margin: 10px;
-}
-
-
-
-.logo {
-    color: #5936a5;
-    font-size: 18px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-
-
-.navbar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-
-
-.navbar a {
-    text-decoration: none;
-    color: #29243c;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-
-
-.navbar a.active {
-    color: #7655c8;
-}
-
-
-.navbar .search-icon {
-    font-size: 22px;
-    color: #5936a5;
-}
-
-
-.navbar .login-btn {
-    background-color: #7655c8;
-    color: white;
-    padding: 9px 18px;
-    border-radius: 20px;
-}
-
-
-
-.hero {
-    background-color: #f3eaff;
-    padding: 80px 60px;
-    text-align: center;
+    padding: 40px 8%;
     min-height: 350px;
-    border-radius: 12px;
+    background: linear-gradient(120deg,#ffffff,#f5e8ff);
+    gap: 50px;
+}
+
+/*Text Section*/
+.about-content{
+    flex: 0 0 40%;
 }
 
 
-.hero h1 {
+.about-content h1{
     font-size: 42px;
-    color: #29213d;
-    margin-bottom: 20px;
+    color: #21105c;
+    margin-bottom: 18px;
+    white-space: nowrap;
 }
 
-
-.hero p {
-    font-size: 18px;
-    color: #555555;
-    margin-bottom: 30px;
+.about-content p{
+    font-size: 19px;
+    color: #38246e;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    max-width: 420px;
 }
 
-
-.hero-btn {
+/* Learn More Button */
+.learn-button{
     display: inline-block;
-    background-color: #7545c8;
+    background-color: #7136c9;
     color: white;
-    padding: 14px 30px;
+    padding: 12px 28px;
+    border-radius: 30px;
     text-decoration: none;
-    border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
 }
 
-
-.why-volunteer {
-    padding: 60px 80px;
-    text-align: center;
-    background-color: #ffffff;
+.learn-button:hover{
+    background-color: #4d1c96;
 }
 
-.why-volunteer h2 {
-    font-size: 32px;
-    color: #29213d;
-    margin-bottom: 20px;
-}
-
-.why-volunteer p {
-    font-size: 17px;
-    color: #666666;
-    line-height: 1.8;
-    max-width: 750px;
-    margin: 0 auto;
-}
-
-.features {
+/* Image Section */
+.about-image{
+    flex: 0 0 50%;
     display: flex;
     justify-content: center;
-    gap: 25px;
-    padding: 50px 60px;
-    background-color: #f8f9fc;
+    align-items: center;
 }
 
-.feature-card {
-    background-color: white;
-    padding: 30px;
-    width: 280px;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+.about-content img{
+    max-width: 400px;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border-bottom: 8px solid #7136c9;
 }
 
-.feature-card h3 {
-    color: #7545c8;
-    font-size: 22px;
-    margin-bottom: 15px;
+/* Mobile Screen */
+@media screen and (max-width: 768px){
+    .about-section{
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-content{
+        flex: 1;
+        width: 100%;
+    }
+
+    .about-content p{
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    
 }
 
-.feature-card p {
-    color: #666666;
-    font-size: 16px;
-    line-height: 1.6;
-}
+
