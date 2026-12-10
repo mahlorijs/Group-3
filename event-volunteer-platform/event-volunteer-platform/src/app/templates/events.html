@@ -1,5 +1,34 @@
 {% extends "base.html" %}
 {% block title %}events{% endblock %}
 {% block content %}
-  <h1>events</h1>
+<div class="logo">
+    <span class="logo-heart">💜</span>
+    <span>CommunityConnect</span>
+</div>
+<section class="events-hero"> 
+
+    <div class="events-content">
+
+        <h1>Upcoming Events</h1>
+
+        <p>
+            Find events near you and
+            <br>
+            get involved!
+        </p>
+
+        <a href="#events-list" class="events-button">
+            View All Events
+        </a>
+
+    </div>
+
+    <div class="events-image">
+        <img src="{{ url_for('static', filename='images/screenshot_1.png') }}"
+             alt="Calendar with a red pin">
+    </div>
+
+    <div class="events-heart">♡</div>
+
+</section>
 {% endblock %}
