@@ -1,5 +1,5 @@
 """Administration: approve organisers, categories, remove content, totals report."""
-from flask import Blueprint, render_template, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("admin", __name__)
 
