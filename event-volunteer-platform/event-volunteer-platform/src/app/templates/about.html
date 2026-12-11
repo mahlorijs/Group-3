@@ -1,20 +1,37 @@
 {% extends "base.html" %}
-{% block title %}About Us{% endblock %}
+{% block title %}about{% endblock %}
 {% block content %}
-<section class="about-section" id="about">
-  <div class="about-content">
-    <h1>About Us</h1>
-    <p>
-      Building a stronger community together through volunteering.
-    </p>
-    <a href="{{ url_for('main.events') }}" class="learn-button">Learn More</a>
-  </div>
 
-  <div class="about-image">
-    <img
-      src="{{ url_for('static', filename='image/screenshort.png.png') }}"
-      alt="Hands holding a red heart"
-    >
-  </div>
-</section>
+    
+    <section class="about-section">
+
+        
+        <div class="about-text">
+
+            <h1>About Us</h1>
+
+            <p>
+                Building a stronger community
+                together through volunteering.
+            </p>
+
+            <a href="#more" class="learn-button">Learn More</a>
+
+        </div>
+
+        
+        <div class="about-image">
+
+            <img src="{{ url_for('static', filename='image/screenshort.png.png') }}"
+                 alt="Hands holding a red heart">
+
+        </div>
+
+        
+        <div class="heart heart-one">♡</div>
+        <div class="heart heart-two">♡</div>
+
+    </section>
+
+
 {% endblock %}
