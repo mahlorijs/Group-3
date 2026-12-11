@@ -1,5 +1,93 @@
 {% extends "base.html" %}
 {% block title %}register_organiser{% endblock %}
 {% block content %}
-  <h1>register_organiser</h1>
+ 
+{% extends "base.html" %}
+
+{% block title %}Organisation Registration{% endblock %}
+
+{% block content %}
+
+<section class="organiser-page">
+
+    <!-- LEFT SIDE -->
+    <div class="organiser-illustration">
+
+        <div class="building-icon">🏢</div>
+
+        <div class="heart-decoration">♡</div>
+
+        <h2>Make a Difference Together</h2>
+
+        <p>
+            Connect your organisation with people
+            who want to make a positive difference.
+        </p>
+
+    </div>
+
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="organiser-card">
+
+        <h1>Organisation Registration</h1>
+
+        <p class="organiser-subtitle">
+            Join our community!
+        </p>
+
+        <form action="#" method="POST">
+
+            <input type="text"
+                   name="organisation_name"
+                   placeholder="Organisation Name"
+                   required>
+
+            <input type="email"
+                   name="organisation_email"
+                   placeholder="Organisation Email Address"
+                   required>
+
+            <input type="text"
+                   name="contact_person"
+                   placeholder="Contact Person"
+                   required>
+
+            <input type="tel"
+                   name="phone"
+                   placeholder="Phone Number"
+                   required>
+
+            <input type="text"
+                   name="address"
+                   placeholder="Organisation Address"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm Password"
+                   required>
+
+            <button type="submit">
+                Register Organisation
+            </button>
+
+        </form>
+
+        <p class="organiser-login">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
 {% endblock %}

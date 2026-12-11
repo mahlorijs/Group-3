@@ -970,3 +970,147 @@ nav .login-button {
 
 }
  
+
+/* ORGANISATION REGISTRATION */
+
+.organiser-page {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 35px;
+    align-items: center;
+    padding: 35px;
+    background: linear-gradient(120deg, #fcf9ff, #eee2ff);
+}
+
+/* LEFT ILLUSTRATION */
+
+.organiser-illustration {
+    min-height: 400px;
+    background: #e9d9ff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.building-icon {
+    font-size: 110px;
+    margin-bottom: 15px;
+}
+
+.heart-decoration {
+    color: #985bc9;
+    font-size: 65px;
+    position: absolute;
+    top: 25px;
+    right: 35px;
+}
+
+.organiser-illustration h2 {
+    color: #492477;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.organiser-illustration p {
+    color: #68517f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RIGHT FORM CARD */
+
+.organiser-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(70, 30, 120, 0.12);
+    width: 100%;
+}
+
+.organiser-card h1 {
+    color: #32145f;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.organiser-subtitle {
+    color: #76549a;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* INPUTS */
+
+.organiser-card input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    margin-bottom: 11px;
+    border: 1px solid #d9d0e5;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+}
+
+.organiser-card input:focus {
+    border-color: #8751c0;
+    box-shadow: 0 0 5px #dfc9f7;
+}
+
+/* BUTTON */
+
+.organiser-card button {
+    width: 100%;
+    height: 43px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #5420a5, #7839bd);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.organiser-card button:hover {
+    background: #41147e;
+}
+
+/* LOGIN LINK */
+
+.organiser-login {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+.organiser-login a {
+    color: #7540b5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    .organiser-page {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .organiser-illustration {
+        min-height: 250px;
+    }
+
+    .organiser-card {
+        padding: 22px;
+    }
+}
+
+/* ==============================
+   END OF ORGANISATION REGISTRATION*/
