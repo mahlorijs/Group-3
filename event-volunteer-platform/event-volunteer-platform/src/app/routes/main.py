@@ -105,9 +105,9 @@ def admin_organisations():
     return render_template("admin/organisations.html")
 
 
-@bp.route("/admin/categories")
-def admin_categories():
-    return render_template("admin/categories.html")
+#@bp.route("/admin/categories")
+#def admin_categories():
+#    return render_template("admin/categories.html")
 
 
 @bp.route("/admin/report")

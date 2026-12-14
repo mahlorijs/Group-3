@@ -20,10 +20,10 @@ def add_category():
     if name and description:
         new_id = max([category["id"] for category in CATEGORIES], default=0) + 1
         CATEGORIES.append({"id": new_id, "name": name, "description": description, "events": 0})
-    return redirect(url_for("admin.categories"))
+    return redirect(url_for("admin.admin_categories"))
 
 @bp.route("/admin/categories/delete/<int:category_id>")
 def delete_category(category_id):
     global CATEGORIES
     CATEGORIES = [category for category in CATEGORIES if category["id"] != category_id]
-    return redirect(url_for("admin.categories"))
+    return redirect(url_for("admin.admin_categories"))
