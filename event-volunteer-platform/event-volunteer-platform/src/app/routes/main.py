@@ -86,17 +86,17 @@ def login():
     return render_template("login.html")
 
 
-@bp.route("/register/volunteer")
+@bp.route("/register_volunteer")
 def register_volunteer():
     return render_template("register_volunteer.html")
 
 
-@bp.route("/register/organiser")
+@bp.route("/register_organiser")
 def register_organiser():
     return render_template("register_organiser.html")
 
 
-@bp.route("/reset-password")
+@bp.route("/reset_password")
 def reset_password():
     return render_template("reset_password.html")
 
@@ -106,12 +106,12 @@ def profile():
     return render_template("profile.html")
 
 
-@bp.route("/my-events")
+@bp.route("/my_events")
 def my_events():
     return render_template("my_events.html")
 
 
-@bp.route("/my-hours")
+@bp.route("/my_hours")
 def my_hours():
     return render_template("my_hours.html")
 

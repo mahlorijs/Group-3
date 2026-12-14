@@ -1135,3 +1135,77 @@ nav .login-button {
 
 /* ==============================
    END OF ORGANISATION REGISTRATION/
+
+
+   /* VOLUNTEER REGISTRATION PAGE */
+
+.volunteer-register {
+    background: #f8f2ff;
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.volunteer-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(91, 35, 150, 0.12);
+}
+
+.volunteer-container h1 {
+    text-align: center;
+    color: #3b176f;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.volunteer-container p {
+    text-align: center;
+    color: #54258c;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #35145f;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfd0ee;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #7937c5;
+    box-shadow: 0 0 5px rgba(121, 55, 197, 0.2);
+}
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #5922a8, #813bc4);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background: #43177f;
+}
