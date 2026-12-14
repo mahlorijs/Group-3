@@ -124,7 +124,7 @@ def notifications():
 @bp.route("/organiser")
 def organiser_dashboard():
     return render_template("organiser/dashboard.html")
-
+ 
 
 @bp.route("/organiser/events/new")
 @bp.route("/organiser/events/<int:event_id>/edit")

@@ -794,7 +794,7 @@ nav .nav-login {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 750px) {
+@media (max-width: 750px){} 
 
     .navbar {
         padding: 15px;
@@ -820,7 +820,29 @@ nav .nav-login {
     .login-card {
         max-width: 100%;
     }
-}
+ .register-options {
+    text-align: center;
+    margin-top: 18px;
+ }
+
+ .register-options p {
+    font-size: 13px;
+    margin-bottom: 12px;
+ }
+
+ .register-link {
+    display: inline-block;
+    color: #7540b5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 8px;
+ }
+
+ .register-link:hover {
+    color: #41147e;
+    text-decoration: underline;
+ }
 
 
 
@@ -1164,4 +1186,4 @@ nav .login-button {
 }
 
 /* ==============================
-   END OF ORGANISATION REGISTRATION*/
+   END OF ORGANISATION REGISTRATION/
