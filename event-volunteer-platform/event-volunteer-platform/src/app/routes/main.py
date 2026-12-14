@@ -99,10 +99,10 @@ def organiser_report():
 def admin_dashboard():
     return render_template("admin/dashboard.html")
 
-
-@bp.route("/admin/organisations")
-def admin_organisations():
-    return render_template("admin/organisations.html")
+#Organisations route moved to admin.py - duplicate removed
+#bp.route("/admin/organisations")
+#def admin_organisations():
+#   return render_template("admin/organisations.html")
 
 
 #@bp.route("/admin/categories")

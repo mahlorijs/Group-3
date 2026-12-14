@@ -3,6 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("admin", __name__)
 
+# --- CATEGORIES ---
 CATEGORIES = [
     {"id": 1, "name": "Environment", "description": "Park cleaners, tree planting, recycling", "events": 12},
     {"id": 2, "name": "Education", "description": "Tutoring, reading clubs, school support", "events": 8},
@@ -28,6 +29,32 @@ def delete_category(category_id):
     CATEGORIES = [category for category in CATEGORIES if category["id"] != category_id]
     return redirect(url_for("admin.admin_categories"))
 
+# --- ORGANISATIONS ---
+ORGANISATIONS = [
+    {"id": 1, "name": "Green Earth NGO", "email": "info@greenearth.org", "status": "Pending"},
+    {"id": 2, "name": "Youth Helpers", "email": "hello@youthhelpers.org", "status": "Approved"},
+    {"id": 3, "name": "Community Cleaners", "email": "clean@community.org", "status": "Pending"},
+]
+
+@bp.route("/admin/organisations")
+def admin_organisations():
+    return render_template("admin/organisations.html", organisations=ORGANISATIONS)
+
+@bp.route("/admin/organisations/approve/<int:org_id>")
+def approve_organisation(org_id):
+    for org in ORGANISATIONS:
+        if org["id"] == org_id:
+            org["status"] = "Approved"
+    return redirect(url_for("admin.admin_organisations"))
+
+@bp.route("/admin/organisations/reject/<int:org_id>")
+def reject_organisation(org_id):
+    for org in ORGANISATIONS:
+        if org["id"] == org_id:
+            org["status"] = "Rejected"
+    return redirect(url_for("admin.admin_organisations"))
+
+# --- REPORTS ---
 REPORTS = [
     {"id": 1, "type": "Inappropriate Content", "reported": "Beach Cleanup Event", "reporter": "Sarah M.", "reason": "Event description contains spam links", "status": "Pending", "date": "2026-12-10"},
     {"id": 2, "type": "Spam", "reported": "John D. (User)", "reporter": "Mike K.", "reason": "User posting repeated promotional content", "status": "Pending", "date": "2026-12-11"},
