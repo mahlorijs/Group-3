@@ -27,3 +27,40 @@ def delete_category(category_id):
     global CATEGORIES
     CATEGORIES = [category for category in CATEGORIES if category["id"] != category_id]
     return redirect(url_for("admin.admin_categories"))
+
+REPORTS = [
+    {"id": 1, "type": "Inappropriate Content", "reported": "Beach Cleanup Event", "reporter": "Sarah M.", "reason": "Event description contains spam links", "status": "Pending", "date": "2026-12-10"},
+    {"id": 2, "type": "Spam", "reported": "John D. (User)", "reporter": "Mike K.", "reason": "User posting repeated promotional content", "status": "Pending", "date": "2026-12-11"},
+    {"id": 3, "type": "Fake Event", "reported": "Free Money Workshop", "reporter": "Anna L.", "reason": "Event seems fraudulent, no real venue", "status": "Pending", "date": "2026-12-12"},
+]
+
+@bp.route("/admin/report")
+def admin_report():
+    return render_template("admin/report.html", reports=REPORTS)
+
+@bp.route("/admin/report/resolve/<int:report_id>")
+def resolve_report(report_id):
+    for r in REPORTS:
+        if r["id"] == report_id:
+            r["status"] = "Resolved"
+    return redirect(url_for("admin.admin_report"))
+
+@bp.route("/admin/report/dismiss/<int:report_id>")
+def dismiss_report(report_id):
+    global REPORTS
+    REPORTS = [r for r in REPORTS if r["id"] != report_id]
+    return redirect(url_for("admin.admin_report"))
+
+@bp.route("/admin/dashboard")
+def admin_dashboard():
+    total_categories = len(CATEGORIES)
+    total_reports = len(REPORTS)
+    pending_reports = len([r for r in REPORTS if r["status"] == "Pending"])
+    resolved_reports = len([r for r in REPORTS if r["status"] == "Resolved"])
+    recent_reports = REPORTS[:3]
+    return render_template("admin/dashboard.html",
+                           total_categories=total_categories,
+                           total_reports=total_reports,
+                           pending_reports=pending_reports,
+                           resolved_reports=resolved_reports,
+                           recent_reports=recent_reports)

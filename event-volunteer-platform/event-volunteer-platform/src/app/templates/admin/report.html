@@ -1,5 +1,65 @@
 {% extends "base.html" %}
-{% block title %}admin/report{% endblock %}
+{% block title %}Admin Reports{% endblock %}
 {% block content %}
-  <h1>admin/report</h1>
+<style>
+  .reports-table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .reports-table th { background: #0f172a; color: #fff; text-align: left; padding: 12px 14px; font-size: 14px; }
+  .reports-table td { padding: 12px 14px; border-bottom: 1px solid #e5e7eb; font-size: 14px; vertical-align: top; }
+  .reports-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-pending { background: #fef3c7; color: #92400e; }
+  .badge-resolved { background: #dcfce7; color: #166534; }
+  .badge-dismissed { background: #fee2e2; color: #991b1b; }
+  .action-link { color: #2563eb; font-weight: 600; text-decoration: none; }
+  .action-link:hover { text-decoration: underline; }
+</style>
+
+<h1>Admin Reports</h1>
+<p>Review flagged content and reported users/events.</p>
+
+{% if reports %}
+<table class="reports-table">
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Reported</th>
+      <th>Reporter</th>
+      <th>Reason</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.type }}</td>
+      <td><strong>{{ r.reported }}</strong></td>
+      <td>{{ r.reporter }}</td>
+      <td>{{ r.reason }}</td>
+      <td>{{ r.date }}</td>
+      <td>
+        {% if r.status == "Pending" %}
+          <span class="badge badge-pending">Pending</span>
+        {% elif r.status == "Resolved" %}
+          <span class="badge badge-resolved">Resolved</span>
+        {% else %}
+          <span class="badge badge-dismissed">{{ r.status }}</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if r.status == "Pending" %}
+        <a class="action-link" href="{{ url_for('admin.resolve_report', report_id=r.id) }}">Resolve</a> |
+        {% endif %}
+        <a class="action-link" href="{{ url_for('admin.dismiss_report', report_id=r.id) }}">Dismiss</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No reports. All clear!</p>
+{% endif %}
+
+<p style="margin-top:16px;"><a href="{{ url_for('admin.admin_categories') }}">Back to Categories</a></p>
 {% endblock %}

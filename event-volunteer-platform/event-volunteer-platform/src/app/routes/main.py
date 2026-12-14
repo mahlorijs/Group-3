@@ -110,6 +110,7 @@ def admin_organisations():
 #    return render_template("admin/categories.html")
 
 
-@bp.route("/admin/report")
-def admin_report():
-    return render_template("admin/report.html")
+# Reports route moved to admin.py - duplicate removed
+# @bp.route("/admin/report")
+# def admin_report():
+#     return render_template("admin/report.html")

@@ -1,5 +1,43 @@
 {% extends "base.html" %}
-{% block title %}admin/dashboard{% endblock %}
+{% block title %}Admin Dashboard{% endblock %}
 {% block content %}
-  <h1>admin/dashboard</h1>
+<style>
+  .dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .dash-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .dash-card h3 { margin: 0; font-size: 14px; color: #64748b; }
+  .dash-card p { margin: 8px 0 0; font-size: 32px; font-weight: 700; color: #0f172a; }
+  .dash-links { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .dash-links a { background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .recent-box { background: #fff; border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .recent-box ul { padding-left: 18px; }
+  @media (max-width: 700px){ .dash-grid{ grid-template-columns: repeat(2,1fr);} }
+</style>
+
+<h1>Admin Dashboard</h1>
+<p>Overview of your platform.</p>
+
+<div class="dash-grid">
+  <div class="dash-card"><h3>Total Categories</h3><p>{{ total_categories }}</p></div>
+  <div class="dash-card"><h3>Total Reports</h3><p>{{ total_reports }}</p></div>
+  <div class="dash-card"><h3>Pending Reports</h3><p>{{ pending_reports }}</p></div>
+  <div class="dash-card"><h3>Resolved Reports</h3><p>{{ resolved_reports }}</p></div>
+</div>
+
+<div class="dash-links">
+  <a href="{{ url_for('admin.admin_categories') }}">Manage Categories</a>
+  <a href="{{ url_for('admin.admin_report') }}">View Reports</a>
+</div>
+
+<div class="recent-box">
+  <h3>Recent Reports</h3>
+  {% if recent_reports %}
+  <ul>
+    {% for r in recent_reports %}
+    <li><strong>{{ r.reported }}</strong> — {{ r.reason }} ({{ r.status }})</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No reports. All clear!</p>
+  {% endif %}
+</div>
 {% endblock %}
