@@ -1,43 +1,54 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}Admin / Dashboard{% endblock %}
 {% block content %}
-<style>
-  .dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
-  .dash-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .dash-card h3 { margin: 0; font-size: 14px; color: #64748b; }
-  .dash-card p { margin: 8px 0 0; font-size: 32px; font-weight: 700; color: #0f172a; }
-  .dash-links { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .dash-links a { background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; }
-  .recent-box { background: #fff; border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .recent-box ul { padding-left: 18px; }
-  @media (max-width: 700px){ .dash-grid{ grid-template-columns: repeat(2,1fr);} }
-</style>
 
 <h1>Admin Dashboard</h1>
-<p>Overview of your platform.</p>
+<p>Welcome back, Admin! Here is what is happening on CommunityConnect today.</p>
 
-<div class="dash-grid">
-  <div class="dash-card"><h3>Total Categories</h3><p>{{ total_categories }}</p></div>
-  <div class="dash-card"><h3>Total Reports</h3><p>{{ total_reports }}</p></div>
-  <div class="dash-card"><h3>Pending Reports</h3><p>{{ pending_reports }}</p></div>
-  <div class="dash-card"><h3>Resolved Reports</h3><p>{{ resolved_reports }}</p></div>
+<div class="admin-stats">
+    <div class="stat-card"><h2>{{ total }}</h2><p>Total Organisations</p><a href="{{ url_for('admin.organisations') }}">View All</a></div>
+    <div class="stat-card"><h2 style="color:#E65100;">{{ pending }}</h2><p>Pending Approval</p><a href="{{ url_for('admin.organisations') }}?status=pending">Review Now</a></div>
+    <div class="stat-card"><h2 style="color:#2E7D32;">{{ approved }}</h2><p>Approved Organisations</p><a href="{{ url_for('admin.organisations') }}?status=approved">View Approved</a></div>
+    <div class="stat-card"><h2 style="color:#C62828;">{{ rejected }}</h2><p>Rejected</p><a href="{{ url_for('admin.organisations') }}?status=rejected">View Rejected</a></div>
 </div>
 
-<div class="dash-links">
-  <a href="{{ url_for('admin.admin_categories') }}">Manage Categories</a>
-  <a href="{{ url_for('admin.admin_report') }}">View Reports</a>
+<div class="card">
+    <h3>Quick Actions</h3>
+    <p>
+        <a href="{{ url_for('admin.organisations') }}" class="btn btn-primary">Manage Organisations</a>
+        <a href="/admin/categories" class="btn btn-ghost">Manage Categories</a>
+        <a href="/admin/events" class="btn btn-ghost">Manage Events</a>
+        <a href="/admin/report" class="btn btn-ghost">View Report</a>
+    </p>
 </div>
 
-<div class="recent-box">
-  <h3>Recent Reports</h3>
-  {% if recent_reports %}
-  <ul>
-    {% for r in recent_reports %}
-    <li><strong>{{ r.reported }}</strong> — {{ r.reason }} ({{ r.status }})</li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>No reports. All clear!</p>
-  {% endif %}
+<div class="card table-wrap">
+    <h3>Needs Your Attention - Pending Organisations ({{ pending }})</h3>
+    {% if pending_list %}
+    <table class="admin-table">
+        <tr><th>Organisation</th><th>Contact</th><th>Location</th><th>Action</th></tr>
+        {% for org in pending_list %}
+        <tr>
+            <td><b>{{ org.name }}</b><br><small>{{ org.category }}</small></td>
+            <td>{{ org.contact }}<br><small>{{ org.email }}</small></td>
+            <td>{{ org.location }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('admin.approve_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" class="btn-approve">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('admin.reject_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" class="btn-reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p style="padding:15px; background:#D4EDDA; border-radius:10px;">All caught up! No pending organisations. 🎉</p>
+    {% endif %}
+    <p style="margin-top:15px;"><a href="{{ url_for('admin.organisations') }}">See all organisations →</a></p>
 </div>
+
 {% endblock %}
