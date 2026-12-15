@@ -1,5 +1,107 @@
 {% extends "base.html" %}
 {% block title %}calendar{% endblock %}
+
 {% block content %}
-  <h1>calendar</h1>
+
+<section class="event-calendar-page">
+
+    <div class="calendar-intro">
+        <h1>Event Calendar</h1>
+        <p>View all events at a glance.</p>
+
+        <div class="heart-decoration">♡</div>
+    </div>
+
+
+
+    <div class="calendar-box">
+
+        <div class="calendar-top">
+
+            <a class="month-arrow"
+               href="{{ url_for('main.calendar', year=prev_year, month=prev_month) }}">
+                ‹
+            </a>
+
+            <h2>{{ month_name }} {{ year }}</h2>
+
+            <a class="month-arrow"
+               href="{{ url_for('main.calendar', year=next_year, month=next_month) }}">
+                ›
+            </a>
+
+        </div>
+
+
+
+        <div class="calendar-grid">
+
+            {% for day in weekdays %}
+                <div class="calendar-weekday">{{ day }}</div>
+            {% endfor %}
+
+
+
+            {% for week in month_days %}
+
+                {% for day in week %}
+
+                    {% if day == 0 %}
+
+                        <div class="calendar-empty"></div>
+
+                    {% else %}
+
+                        <a href="{{ url_for('main.calendar', year=year, month=month, day=day) }}"
+                           class="calendar-day {% if selected_day == day %}active-day{% endif %}">
+
+                            {{ day }}
+
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="calendar-footer">
+            <a href="/events" class="all-events-link">
+                View All Events →
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="event-preview">
+
+        <div class="event-icon">♡</div>
+
+        <h3>Food Drive</h3>
+
+        <p>📅 {{ event_date }}</p>
+
+        <p class="event-description">
+            Help us make a difference in our community.
+        </p>
+
+        <a href="/events" class="view-event-button">
+            View Events
+        </a>
+
+    </div>
+
+
+    <!-- DECORATIVE BOTTOM WAVES -->
+    <div class="purple-wave"></div>
+
+</section>
+
+
+
+
 {% endblock %}

@@ -1,5 +1,72 @@
 {% extends "base.html" %}
 {% block title %}register_volunteer{% endblock %}
 {% block content %}
-  <h1>register_volunteer</h1>
+
+<header class="navbar">
+
+        <div class="logo">
+            <span class="logo-heart">♥</span>
+            CommunityConnect
+        </div>
+
+        <nav>
+           
+            <a href="/reset-password">Reset Password</a>
+          
+  <section class="volunteer-register">
+
+    <div class="volunteer-container">
+
+        <h1>Create Your Volunteer Account</h1>
+        <p>Join our community and make a difference!</p>
+
+
+<form method="POST" action="">
+
+    <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name"
+               placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email address" required>
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="Enter your phone number" required>
+    </div>
+
+    <div class="form-group">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location"
+               placeholder="Enter your location" required>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               placeholder="Create a password" required>
+    </div>
+
+    <div class="form-group">
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password"
+               name="confirm_password"
+               placeholder="Confirm your password" required>
+    </div>
+
+    <button type="submit" class="register-btn">
+        Register as Volunteer
+    </button>
+
+</form>
+
+    </div>
+
+</section>
 {% endblock %}
