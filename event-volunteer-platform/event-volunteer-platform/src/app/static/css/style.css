@@ -924,7 +924,7 @@ nav .nav-login {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 750px) {
+@media (max-width: 750px){} 
 
     .navbar {
         padding: 15px;
@@ -950,7 +950,29 @@ nav .nav-login {
     .login-card {
         max-width: 100%;
     }
-}
+ .register-options {
+    text-align: center;
+    margin-top: 18px;
+ }
+
+ .register-options p {
+    font-size: 13px;
+    margin-bottom: 12px;
+ }
+
+ .register-link {
+    display: inline-block;
+    color: #7540b5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 8px;
+ }
+
+ .register-link:hover {
+    color: #41147e;
+    text-decoration: underline;
+ }
 
 
 
@@ -1151,7 +1173,6 @@ nav .login-button {
 
 }
  
-
 /* ORGANISATION REGISTRATION */
 
 .organiser-page {
@@ -1294,4 +1315,237 @@ nav .login-button {
 }
 
 /* ==============================
-   END OF ORGANISATION REGISTRATION*/
+   END OF ORGANISATION REGISTRATION/
+
+
+   /* VOLUNTEER REGISTRATION PAGE */
+
+.volunteer-register {
+    background: #f8f2ff;
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.volunteer-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(91, 35, 150, 0.12);
+}
+
+.volunteer-container h1 {
+    text-align: center;
+    color: #3b176f;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.volunteer-container p {
+    text-align: center;
+    color: #54258c;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #35145f;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfd0ee;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #7937c5;
+    box-shadow: 0 0 5px rgba(121, 55, 197, 0.2);
+}
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #5922a8, #813bc4);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background: #43177f;
+}
+
+ /* END OF VOLUNTEER REGISTRATION PAGE */
+
+
+/* RESET PASSWORD PAGE */
+
+.reset-page {
+    min-height: 350px;
+    padding: 40px 5%;
+    background: linear-gradient(120deg, #faf6ff, #eee0ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reset-content {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* LEFT SIDE */
+
+.reset-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 230px;
+    background: radial-gradient(
+        ellipse,
+        #e3caff 0%,
+        #f5edff 65%,
+        transparent 70%
+    );
+}
+
+.lock-illustration {
+    position: relative;
+    width: 100px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.lock-shackle {
+    position: absolute;
+    top: 0;
+    width: 65px;
+    height: 70px;
+    border: 12px solid #5624a5;
+    border-bottom: none;
+    border-radius: 40px 40px 0 0;
+}
+
+.lock-body {
+    position: relative;
+    width: 85px;
+    height: 75px;
+    background: linear-gradient(
+        135deg,
+        #783ed0,
+        #51209d
+    );
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(74, 30, 140, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lock-keyhole {
+    width: 15px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+    position: relative;
+}
+
+.lock-keyhole::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 19px;
+    background: white;
+    top: 10px;
+    left: 4px;
+    border-radius: 3px;
+}
+
+/* RIGHT SIDE */
+
+.reset-right {
+    flex: 1;
+    max-width: 420px;
+}
+
+.reset-right h1 {
+    color: #35116f;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.reset-right p {
+    color: #32145c;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.reset-right input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c7ec;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.reset-right button {
+    width: 100%;
+    padding: 12px;
+    background: #5923a8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-right button:hover {
+    background: #3e147e;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 650px) {
+
+    .reset-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .reset-left {
+        width: 100%;
+    }
+
+    .reset-right {
+        width: 100%;
+    }
+
+}
+
+/* END of resert PAGE */
