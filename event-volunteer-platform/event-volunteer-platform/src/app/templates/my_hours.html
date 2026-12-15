@@ -1,5 +1,81 @@
+
 {% extends "base.html" %}
 {% block title %}my_hours{% endblock %}
 {% block content %}
   <h1>my_hours</h1>
+  <div class="container">
+
+        <header class="navbar">
+
+            <div class="logo">
+                <span>💜</span>
+                <h2>CommunityConnect</h2>
+            </div>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="hours.html" class="active">My Hours</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="profile">
+                <span>👤</span>
+                <button>Logout</button>
+            </div>
+
+        </header>
+
+
+        
+        <main class="hours-section">
+
+            
+            <div class="hours-image">
+
+                <div class="star-background">
+                    <span class="star">★</span>
+                </div>
+
+            </div>
+
+
+        
+            <div class="hours-content">
+
+                <h1>My Hours</h1>
+
+                <p class="subtitle">
+                    Your volunteering hours.
+                </p>
+
+                
+                <div class="hours-card">
+
+                    <div class="hours-icon">
+                        ★
+                    </div>
+
+                    <div class="hours-details">
+
+                        <h2>20</h2>
+
+                        <p>Total Hours</p>
+
+                        <span>Thank you for your work!</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
 {% endblock %}
+
+
+
+   
