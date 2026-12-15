@@ -1547,6 +1547,127 @@ nav .login-button {
 }
 
 /* END of resert PAGE */
+<<<<<<< HEAD
+/* ===== ADMIN - Onthathile ===== */
+.admin-stats { display:flex; gap:15px; flex-wrap:wrap; margin:15px 0; }
+.stat-card { background:white; border-radius:20px; padding:20px; flex:1; min-width:160px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.stat-card h2 { margin:0; color:var(--primary); font-size:2rem; }
+.stat-card p { margin:5px 0; }
+.stat-card a { color:var(--primary); font-weight:600; }
+.card { background:white; border-radius:20px; padding:20px; margin:15px 0; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.card h3 { margin-top:0; }
+.admin-table { width:100%; border-collapse:collapse; }
+.admin-table th, .admin-table td { padding:12px; text-align:left; border-bottom:1px solid #eee; }
+.admin-table th { border-bottom:2px solid #eee; }
+.input { width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0; font-family:inherit; }
+.select { width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin:8px 0; font-family:inherit; }
+.btn { display:inline-block; padding:12px 25px; border-radius:25px; border:none; cursor:pointer; text-decoration:none; font-family:inherit; font-size:1rem; }
+.btn-primary { background:var(--primary); color:white; }
+.btn-approve { background:#2E7D32; color:white; padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.btn-reject { background:#C62828; color:white; padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.btn-ghost { background:#EDE7F6; color:var(--primary); padding:8px 15px; border-radius:20px; border:none; cursor:pointer; }
+.badge { padding:5px 12px; border-radius:20px; font-size:0.9rem; }
+.badge-pending { background:#FFF3CD; }
+.badge-approved { background:#D4EDDA; }
+.badge-rejected { background:#F8D7DA; }
+.table-wrap { overflow-x:auto; }
+@media (max-width: 600px) { .admin-stats { flex-direction:column; } .stat-card { min-width:100%; } }
+
+/* FIX: index.html uses .hero, style.css uses .site-header - make them the same */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 8%;
+  min-height: 350px;
+  background: linear-gradient(120deg, #ffffff, #f5e8ff);
+  gap: 50px;
+  text-align: center;
+  flex-direction: column;
+}
+.hero h1 {
+  font-size: 42px;
+  color: #5b21b6;
+}
+.hero p {
+  font-size: 18px;
+  color: #444;
+}
+.hero-btn {
+  background: #7545c8;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+.why-volunteer { text-align: center; padding: 40px 20px; }
+.features { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.feature-card { background: white; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; width: 280px; text-align: center; }
+
+/* === EXACT LIKE PICTURE === */
+.site-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 20px 40px !important;
+  background: #fdf6ff !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.logo {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #990eda !important;
+  text-decoration: none !important;
+}
+.navbar {
+  display: flex !important;
+  gap: 30px !important;
+  align-items: center !important;
+}
+.navbar a {
+  text-decoration: none !important;
+  color: #a610eb !important;
+  font-size: 16px !important;
+}
+.login-btn {
+  background: #6019ac !important;
+  color: white !important;
+  padding: 9px 20px !important;
+  border-radius: 999px !important;
+}
+.hero {
+  background: #efeaff !important;
+  padding: 90px 20px 70px 20px !important;
+  text-align: center !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+.hero h1 {
+  font-size: 48px !important;
+  color: #3f0452 !important;
+  font-weight: 800 !important;
+  margin: 0 0 15px 0 !important;
+}
+.hero p {
+  font-size: 18px !important;
+  color: #666 !important;
+  margin-bottom: 25px !important;
+}
+.hero-btn {
+  background: #7545c8 !important;
+  color: white !important;
+  padding: 13px 28px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  display: inline-block !important;
+}
+
+/* === FINAL HOME PAGE - KEEP YOUR PURPLE === */
+=======
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -1684,3 +1805,4 @@ nav .login-button {
     .heart {
         display:none;
     }
+>>>>>>> origin/main

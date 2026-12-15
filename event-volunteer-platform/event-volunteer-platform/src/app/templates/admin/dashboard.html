@@ -1,5 +1,54 @@
 {% extends "base.html" %}
-{% block title %}admin/dashboard{% endblock %}
+{% block title %}Admin / Dashboard{% endblock %}
 {% block content %}
-  <h1>admin/dashboard</h1>
+
+<h1>Admin Dashboard</h1>
+<p>Welcome back, Admin! Here is what is happening on CommunityConnect today.</p>
+
+<div class="admin-stats">
+    <div class="stat-card"><h2>{{ total }}</h2><p>Total Organisations</p><a href="{{ url_for('admin.organisations') }}">View All</a></div>
+    <div class="stat-card"><h2 style="color:#E65100;">{{ pending }}</h2><p>Pending Approval</p><a href="{{ url_for('admin.organisations') }}?status=pending">Review Now</a></div>
+    <div class="stat-card"><h2 style="color:#2E7D32;">{{ approved }}</h2><p>Approved Organisations</p><a href="{{ url_for('admin.organisations') }}?status=approved">View Approved</a></div>
+    <div class="stat-card"><h2 style="color:#C62828;">{{ rejected }}</h2><p>Rejected</p><a href="{{ url_for('admin.organisations') }}?status=rejected">View Rejected</a></div>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <p>
+        <a href="{{ url_for('admin.organisations') }}" class="btn btn-primary">Manage Organisations</a>
+        <a href="/admin/categories" class="btn btn-ghost">Manage Categories</a>
+        <a href="/admin/events" class="btn btn-ghost">Manage Events</a>
+        <a href="/admin/report" class="btn btn-ghost">View Report</a>
+    </p>
+</div>
+
+<div class="card table-wrap">
+    <h3>Needs Your Attention - Pending Organisations ({{ pending }})</h3>
+    {% if pending_list %}
+    <table class="admin-table">
+        <tr><th>Organisation</th><th>Contact</th><th>Location</th><th>Action</th></tr>
+        {% for org in pending_list %}
+        <tr>
+            <td><b>{{ org.name }}</b><br><small>{{ org.category }}</small></td>
+            <td>{{ org.contact }}<br><small>{{ org.email }}</small></td>
+            <td>{{ org.location }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('admin.approve_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" class="btn-approve">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('admin.reject_org') }}" style="display:inline;">
+                    <input type="hidden" name="org_id" value="{{ org.id }}">
+                    <button type="submit" class="btn-reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p style="padding:15px; background:#D4EDDA; border-radius:10px;">All caught up! No pending organisations. 🎉</p>
+    {% endif %}
+    <p style="margin-top:15px;"><a href="{{ url_for('admin.organisations') }}">See all organisations →</a></p>
+</div>
+
 {% endblock %}

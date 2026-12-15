@@ -163,6 +163,23 @@ def organiser_report():
 def admin_dashboard():
     return render_template("admin/dashboard.html")
 
+<<<<<<< HEAD
+#Organisations route moved to admin.py - duplicate removed
+#bp.route("/admin/organisations")
+#def admin_organisations():
+#   return render_template("admin/organisations.html")
+
+
+#@bp.route("/admin/categories")
+#def admin_categories():
+#    return render_template("admin/categories.html")
+
+
+# Reports route moved to admin.py - duplicate removed
+# @bp.route("/admin/report")
+# def admin_report():
+#     return render_template("admin/report.html")
+=======
 
 @bp.route("/admin/organisations", strict_slashes=False)
 def admin_organisations():
@@ -177,3 +194,4 @@ def admin_categories():
 def admin_report():
     from app.routes.admin import CATEGORIES
     return render_template("admin/report.html", categories=CATEGORIES)
+>>>>>>> origin/main
