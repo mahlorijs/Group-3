@@ -156,7 +156,6 @@ def admin_dashboard():
 def admin_organisations():
     return render_template("admin/organisations.html")
 
-
 @bp.route("/admin/categories")
 def admin_categories():
     return render_template("admin/categories.html")
@@ -164,4 +163,5 @@ def admin_categories():
 
 @bp.route("/admin/report")
 def admin_report():
-    return render_template("admin/report.html")
+    from app.routes.admin import CATEGORIES
+    return render_template("admin/report.html", categories=CATEGORIES)
