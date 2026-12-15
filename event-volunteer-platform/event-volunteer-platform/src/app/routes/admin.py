@@ -3,6 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("admin", __name__)
 
+<<<<<<< HEAD
 # --- CATEGORIES ---
 CATEGORIES = [
     {"id": 1, "name": "Environment", "description": "Park cleaners, tree planting, recycling", "events": 12},
@@ -164,3 +165,14 @@ def reject_org():
         if org['id'] == org_id:
             org['status'] = 'Rejected'
     return redirect(url_for('admin.organisations'))
+=======
+CATEGORIES = [
+    "Community",
+    "Education",
+    "Environment",
+    "Health",
+    "Senior Care",
+]
+
+# TODO: routes: /admin /admin/organisations /admin/categories /admin/events /admin/report
+>>>>>>> origin/main
