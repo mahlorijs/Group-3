@@ -1,13 +1,13 @@
-/* Event and Volunteer Platform - plain CSS, mobile-first */
+
 :root { --primary: #6a3d9a; --bg: #fafafa; --text: #222; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 
-/* About Us Section */
-/* ==========================
-   home PAGE STYLING
-========================== */
+
+
+
+
 
 .hero {
     min-height: 320px;
@@ -100,6 +100,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 /*Text Section*/
 .about-text {
     min-width: 0;
+
+.about-content{
+    flex: 0 0 40%;
 }
 
 
@@ -118,7 +121,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     max-width: 420px;
 }
 
-/* Learn More Button */
+
 .learn-button{
     display: inline-block;
     background-color: #7136c9;
@@ -134,7 +137,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     background-color: #4d1c96;
 }
 
-/* Image Section */
+
 .about-image{
     display: flex;
     justify-content: center;
@@ -215,7 +218,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     line-height: 1.6;
 }
 
-/* Mobile Screen */
 @media screen and (max-width: 768px){
     .about-section{
         grid-template-columns: minmax(0, 1fr);
@@ -280,13 +282,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     font-size: 16px;
     line-height: 1.6;
 }
-/* ==========================
-   END OF HOME PAGE STYLING
-========================== */
 
-/* ==========================
-   EVENT PAGE STYLING
-========================== */
 
 .logo {
     display: flex;
@@ -404,9 +400,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 END OF EVENT PAGE STYLING
 ========================== */
 
-/* =================================
-   COMMUNITYCONNECT CALENDAR
-================================= */
+
+
+
+
 
 .event-calendar-page {
     min-height: 570px;
@@ -425,7 +422,7 @@ END OF EVENT PAGE STYLING
     );
 }
 
-/* LEFT INTRODUCTION */
+
 
 .calendar-intro {
     position: relative;
@@ -747,10 +744,12 @@ nav .nav-login {
     align-items: center;
     gap: 35px;
     padding: 35px 45px;
+    background-color:#3b176f ;
     background: linear-gradient(
         120deg,
         #fbf8ff,
         #f0e4ff
+
     );
 }
 
@@ -1547,7 +1546,6 @@ nav .login-button {
 }
 
 /* END of resert PAGE */
-<<<<<<< HEAD
 /* ===== ADMIN - Onthathile ===== */
 .admin-stats { display:flex; gap:15px; flex-wrap:wrap; margin:15px 0; }
 .stat-card { background:white; border-radius:20px; padding:20px; flex:1; min-width:160px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
@@ -1667,7 +1665,6 @@ nav .login-button {
 }
 
 /* === FINAL HOME PAGE - KEEP YOUR PURPLE === */
-=======
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -1805,4 +1802,214 @@ nav .login-button {
     .heart {
         display:none;
     }
->>>>>>> origin/main
+
+/* LSG Hours Section */
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4edff;
+    color: #24104d;
+}
+
+/* Main container */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(70, 20, 120, 0.15);
+    overflow: hidden;
+}
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee5ff;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    font-size: 25px;
+}
+
+.logo h2 {
+    font-size: 20px;
+    color: #5721a8;
+}
+
+/* Navigation links */
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #7029c9;
+}
+
+/* Profile section */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile span {
+    font-size: 20px;
+}
+
+.profile button {
+    background-color: #6423c5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Main hours section */
+.hours-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 40px;
+    gap: 40px;
+}
+
+/* Left side illustration */
+.hours-image {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Purple star background */
+.star-background {
+    width: 300px;
+    height: 250px;
+    background-color: #eee2ff;
+    border-radius: 45% 45% 20% 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Star */
+.star {
+    font-size: 150px;
+    color: #7928c8;
+}
+
+/* Right side content */
+.hours-content {
+    width: 45%;
+}
+
+.hours-content h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+    color: #291052;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Hours card */
+.hours-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: #ffffff;
+    border: 1px solid #eee5ff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(80, 30, 140, 0.08);
+}
+
+/* Hours icon */
+.hours-icon {
+    font-size: 65px;
+    color: #7928c8;
+}
+
+/* Hours details */
+.hours-details h2 {
+    font-size: 45px;
+    color: #6423c5;
+}
+
+.hours-details p {
+    font-size: 18px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.hours-details span {
+    font-size: 14px;
+    color: #5721a8;
+    font-weight: bold;
+}
+
+/* Responsive design for phones */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hours-section {
+        flex-direction: column;
+        padding: 30px 20px;
+    }
+
+    .hours-image,
+    .hours-content {
+        width: 100%;
+    }
+
+    .star-background {
+        width: 230px;
+        height: 200px;
+    }
+
+    .star {
+        font-size: 120px;
+    }
+
+    .hours-content h1 {
+        font-size: 28px;
+    }
+
+}
+
+/* LSG END Hours Section */
+

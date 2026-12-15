@@ -3,6 +3,13 @@
 {% block title %}my_hours{% endblock %}
 {% block content %}
   <h1>my_hours</h1>
+  <section class="hours">
+    <h2>Our Operating Hours</h2>
+
+    <p>Monday - Friday: 08:00 - 17:00</p>
+    <p>Saturday: 08:00 - 13:00</p>
+    <p>Sunday: Closed</p>
+</section>
   <div class="container">
 
         <header class="navbar">
@@ -13,10 +20,10 @@
             </div>
 
             <nav>
-                <a href="index.html">Home</a>
-                <a href="events.html">Events</a>
-                <a href="hours.html" class="active">My Hours</a>
-                <a href="profile.html">Profile</a>
+                <a href="{{ url_for('main.index') }}">Home</a>
+                <a href="{{ url_for('main.events') }}">Events</a>
+                <a href="{{ url_for('main.my_hours') }}" class="active">My Hours</a>
+                <a href="{{ url_for('main.profile') }}">Profile</a>
             </nav>
 
             <div class="profile">

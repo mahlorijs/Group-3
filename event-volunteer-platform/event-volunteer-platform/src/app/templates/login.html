@@ -9,18 +9,18 @@
         </div>
 
         <nav>
-            <a href="/">Home</a>
-            <a href="/events">Events</a>
-            <a href="/about">About</a>
-            <a href="/calendar">Calendar</a>
-            <a href="/notifications">Notifications</a >
-            <a href="/register/organiser">Register Organiser</a>
-            <a href="/register/volunteer">Register Volunteer</a>
-            <a href="/profile">Profile</a>
-            <a href="/hours">hours</a>
+            <a href="{{ url_for('main.index') }}">Home</a>
+            <a href="{{ url_for('main.events') }}">Events</a>
+            <a href="{{ url_for('main.about') }}">About</a>
+            <a href="{{ url_for('main.calendar') }}">Calendar</a>
+            <a href="{{ url_for('main.notifications') }}">Notifications</a>
+            <a href="{{ url_for('main.login') }}">Login</a>
+            <a href="{{ url_for('main.register_organiser') }}">Register_organiser</a>
+            <a href="{{ url_for('main.register_volunteer') }}">Register_volunteer</a>
+            <a href="{{ url_for('main.profile') }}">Profile</a>
+            <a href="{{ url_for('main.my_hours') }}">hours</a>
             <a href="#">⌕</a>
-            <a href="/login" class="nav-login">Login</a>
-           
+            <a href="{{ url_for('main.login') }}" class="nav-login">Login</a>
         </nav>
 
     </header>
@@ -79,11 +79,11 @@
 
     <p>Don't have an account?</p>
 
-    <a href="/register-volunteer" class="register-link">
+    <a href="{{ url_for('main.register_volunteer') }}" class="register-link">
         Register as Volunteer
     </a>
 
-    <a href="/register-organiser" class="register-link">
+    <a href="{{ url_for('main.register_organiser') }}" class="register-link">
         Register as Organisation
     </a>
 
