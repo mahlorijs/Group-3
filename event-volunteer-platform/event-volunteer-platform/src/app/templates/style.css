@@ -5,7 +5,7 @@
 }
 
 body{
-    font-family:Arial,sana-serif;
+    font-family:Arial,sans-serif;
     background-color:#eee5ff;
     padding:20px;
     color:#17105a;
@@ -23,13 +23,13 @@ body{
 }
 
 .container{
-    max-width 900px;
+    max-width:900px;
     margin:auto;
     background-color:#ffffff;
     border-radius:20px;
     overflow:hidden;
-    box-shadow:0 5px 20px #c9b5e8
-}}
+    box-shadow:0 5px 20px #c9b5e8;
+}
 
 header{
     display:flex;
@@ -60,7 +60,7 @@ nav a{
 
 .event-info{
     width:55%;
-    padding:35px
+    padding:35px;
     z-index: 1;
 }
 
@@ -87,7 +87,7 @@ nav a{
 .description{
     margin-top:18px;
     line-height:1.5 ;
-    max-width:330 px;
+    max-width:330px;
 }
 
 button{
@@ -95,7 +95,7 @@ button{
     color:white;
     border:none;
     padding:12px 25px;
-    border: radius 25px;font: weight 25px;
+    border-radius:25px;
     font-weight:bold;
     cursor:pointer;
     margin-top:10px;
@@ -116,5 +116,5 @@ button{
 
 .heart{
     position:absolute;
-    top:
+    top:20px;
 }

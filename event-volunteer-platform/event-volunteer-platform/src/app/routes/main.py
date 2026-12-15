@@ -7,27 +7,32 @@ from flask import Blueprint, abort, render_template, request
 bp = Blueprint("main", __name__)
 
 
-@bp.route("/")
+@bp.route("/", strict_slashes=False)
 def index():
     return render_template("index.html")
 
 
-@bp.route("/about")
+@bp.route("/about", strict_slashes=False)
 def about():
     return render_template("about.html")
 
 
-@bp.route("/events")
+@bp.route("/events", strict_slashes=False)
 def events():
     return render_template("events.html")
 
 
-@bp.route("/events/<int:event_id>")
+@bp.route("/events/<int:event_id>", strict_slashes=False)
 def event_detail(event_id):
     return render_template("event_detail.html", event_id=event_id)
 
 
-@bp.route("/calendar")
+@bp.route("/events_details", strict_slashes=False)
+def events_details():
+    return render_template("event_detail.html", event_id=1)
+
+
+@bp.route("/calendar", strict_slashes=False)
 def calendar():
     today = date.today()
     try:
@@ -81,92 +86,94 @@ def calendar():
     )
 
 
-@bp.route("/login")
+@bp.route("/login", strict_slashes=False)
 def login():
     return render_template("login.html")
 
 
-@bp.route("/register/volunteer")
-@bp.route("/register-volunteer")
-@bp.route("/register_volunteer")
+@bp.route("/register/volunteer", strict_slashes=False)
+@bp.route("/register-volunteer", strict_slashes=False)
+@bp.route("/register_volunteer", strict_slashes=False)
 def register_volunteer():
     return render_template("register_volunteer.html")
 
 
-@bp.route("/register/organiser")
-@bp.route("/register-organiser")
-@bp.route("/register_organiser")
+@bp.route("/register/organiser", strict_slashes=False)
+@bp.route("/register-organiser", strict_slashes=False)
+@bp.route("/register_organiser", strict_slashes=False)
 def register_organiser():
     return render_template("register_organiser.html")
 
 
-@bp.route("/reset-password")
-@bp.route("/reset_password")
+@bp.route("/reset-password", strict_slashes=False)
+@bp.route("/reset_password", strict_slashes=False)
 def reset_password():
     return render_template("reset_password.html")
 
 
-@bp.route("/profile")
+@bp.route("/profile", strict_slashes=False)
 def profile():
     return render_template("profile.html")
 
 
-@bp.route("/my_events")
+@bp.route("/my_events", strict_slashes=False)
+@bp.route("/my-events", strict_slashes=False)
 def my_events():
     return render_template("my_events.html")
 
 
-@bp.route("/my_hours")
+@bp.route("/my_hours", strict_slashes=False)
+@bp.route("/my-hours", strict_slashes=False)
 def my_hours():
     return render_template("my_hours.html")
 
 
-@bp.route("/notifications")
+@bp.route("/notifications", strict_slashes=False)
 def notifications():
     return render_template("notifications.html")
 
 
-@bp.route("/organiser")
+@bp.route("/organiser", strict_slashes=False)
 def organiser_dashboard():
     return render_template("organiser/dashboard.html")
  
 
-@bp.route("/organiser/events/new")
-@bp.route("/organiser/events/<int:event_id>/edit")
+@bp.route("/organiser/events/new", strict_slashes=False)
+@bp.route("/organiser/events/<int:event_id>/edit", strict_slashes=False)
 def organiser_event_form(event_id=None):
     return render_template("organiser/event_form.html", event_id=event_id)
 
 
-@bp.route("/organiser/events/<int:event_id>/signups")
+@bp.route("/organiser/events/<int:event_id>/signups", strict_slashes=False)
 def organiser_signups(event_id):
     return render_template("organiser/signups.html", event_id=event_id)
 
 
-@bp.route("/organiser/events/<int:event_id>/attendance")
+@bp.route("/organiser/events/<int:event_id>/attendance", strict_slashes=False)
 def organiser_attendance(event_id):
     return render_template("organiser/attendance.html", event_id=event_id)
 
 
-@bp.route("/organiser/report")
+@bp.route("/organiser/report", strict_slashes=False)
 def organiser_report():
     return render_template("organiser/report.html")
 
 
-@bp.route("/admin")
+@bp.route("/admin", strict_slashes=False)
 def admin_dashboard():
     return render_template("admin/dashboard.html")
 
 
-@bp.route("/admin/organisations")
+@bp.route("/admin/organisations", strict_slashes=False)
 def admin_organisations():
     return render_template("admin/organisations.html")
 
-@bp.route("/admin/categories")
+@bp.route("/admin/categories", strict_slashes=False)
 def admin_categories():
     return render_template("admin/categories.html")
 
 
-@bp.route("/admin/report")
+@bp.route("/admin/report", strict_slashes=False)
 def admin_report():
     from app.routes.admin import CATEGORIES
     return render_template("admin/report.html", categories=CATEGORIES)
