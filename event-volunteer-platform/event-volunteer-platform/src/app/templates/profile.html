@@ -2,4 +2,95 @@
 {% block title %}profile{% endblock %}
 {% block content %}
   <h1>profile</h1>
+
+    <div class="container">
+
+        
+        <nav class="navbar">
+
+            <div class="logo">
+                💜CommunityConnect
+            </div>
+
+            <div class="nav-links">
+                 <a href="#">Events</a>
+                <a href="#">About</a>
+                <a href="#">Gallery</a>
+                <a href="#">Calendar</a>
+                <a href="#">⌕</a>
+                <a href="#" class="login-btn">Login</a>
+            </div>
+
+        </nav>
+
+      
+        <main class="profile-section">
+      
+            <div class="profile-image">
+
+                <div class="avatar">
+                    <span>●</span>
+                </div>
+
+            </div>
+
+
+            <div class="profile-form">
+
+               <p>Update your profile information</p>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+
+                    <textarea
+                        id="bio"
+                        placeholder="Write something about yourself"
+                    ></textarea>
+                </div>
+
+                <button type="submit">
+                    Update Profile
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("profileForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("fullName").value;
+
+    document.getElementById("message").textContent =
+        "Profile updated successfully, " + name + "!";
+
+    document.getElementById("message").style.color = "green";
+
+});
+</script>
+
+
+                
 {% endblock %}
