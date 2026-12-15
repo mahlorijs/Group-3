@@ -85,12 +85,25 @@ def admin_dashboard():
     pending_reports = len([r for r in REPORTS if r["status"] == "Pending"])
     resolved_reports = len([r for r in REPORTS if r["status"] == "Resolved"])
     recent_reports = REPORTS[:3]
+
+    total = len(organisations_list)
+    pending = len([o for o in organisations_list if o["status"] == "Pending"])
+    approved = len([o for o in organisations_list if o["status"] == "Approved"])
+    rejected = len([o for o in organisations_list if o["status"] == "Rejected"])
+    pending_list = [o for o in organisations_list if o["status"] == "Pending"]
+
     return render_template("admin/dashboard.html",
-                           total_categories=total_categories,
-                           total_reports=total_reports,
-                           pending_reports=pending_reports,
-                           resolved_reports=resolved_reports,
-                           recent_reports=recent_reports)
+        total_categories=total_categories,
+        total_reports=total_reports,
+        pending_reports=pending_reports,
+        resolved_reports=resolved_reports,
+        recent_reports=recent_reports,
+        total=total,
+        pending=pending,
+        approved=approved,
+        rejected=rejected,
+        pending_list=pending_list)
+
 organisations_list = [
     {"id": 1, "name": "Green City Foundation", "category": "Environment - Park Cleanup", "contact": "Sarah Johnson", "email": "sarah@greencity.co.za", "location": "Johannesburg", "status": "Pending"},
     {"id": 2, "name": "Helping Hands", "category": "Community - Food Drive", "contact": "Thabo Mokoena", "email": "thabo@helpinghands.org", "location": "Soweto", "status": "Approved"},
