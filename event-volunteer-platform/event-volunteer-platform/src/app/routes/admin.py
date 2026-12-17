@@ -3,6 +3,29 @@ from flask import Blueprint, render_template, request, redirect, url_for
 
 bp = Blueprint("admin", __name__)
 
+# --- DATABASE TRY / FALLBACK ---
+# Try MySQL, if it fails (wrong password, not running) use the lists below
+try:
+    from app.db import get_connection
+    HAS_DB = True
+except Exception:
+    HAS_DB = False
+    get_connection = None
+
+def get_categories_from_db():
+    if not HAS_DB:
+        return None
+    try:
+        conn = get_connection()
+        cur = conn.cursor(dictionary=True)
+        cur.execute("SELECT CategoryID as id, CategoryName as name FROM Category")
+        rows = cur.fetchall()
+        cur.close()
+        conn.close()
+        return rows
+    except Exception:
+        return None
+
 # --- CATEGORIES ---
 CATEGORIES = [
     {"id": 1, "name": "Environment", "description": "Park cleaners, tree planting, recycling", "events": 12},
@@ -12,7 +35,10 @@ CATEGORIES = [
 ]
 @bp.route("/admin/categories")
 def admin_categories():
-    return render_template("admin/categories.html", categories=CATEGORIES)
+    cats = get_categories_from_db()
+    if cats is None:
+        cats = CATEGORIES
+    return render_template("admin/categories.html", categories=cats)
 
 @bp.route("/admin/categories/add", methods=["POST"])
 def add_category():
@@ -35,10 +61,19 @@ ORGANISATIONS = [
     {"id": 2, "name": "Youth Helpers", "email": "hello@youthhelpers.org", "status": "Approved"},
     {"id": 3, "name": "Community Cleaners", "email": "clean@community.org", "status": "Pending"},
 ]
-
-@bp.route("/admin/organisations")
-def admin_organisations():
-    return render_template("admin/organisations.html", organisations=ORGANISATIONS)
+def get_organisations_from_db():
+    if not HAS_DB:
+        return None
+    try:
+        conn = get_connection()
+        cur = conn.cursor(dictionary=True)
+        cur.execute("SELECT OrganisationID as id, OrgName as name, Email, ContactNumber as contact, Description as description, ApprovalStatus as status FROM Organisation")
+        rows = cur.fetchall()
+        cur.close()
+        conn.close()
+        return rows
+    except Exception:
+        return None
 
 @bp.route("/admin/organisations/approve/<int:org_id>")
 def approve_organisation(org_id):
