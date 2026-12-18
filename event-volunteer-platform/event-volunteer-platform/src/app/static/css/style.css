@@ -395,7 +395,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
     transform: rotate(5deg);
     z-index: 0;
 }
-
+}
 /* ==========================
 END OF EVENT PAGE STYLING
 ========================== */
@@ -2013,3 +2013,4 @@ nav a.active {
 
 /* LSG END Hours Section */
 
+}
