@@ -1,3 +1,4 @@
+body { border: 5px solid red !important; }
 *{ 
     margin:0;
     padding :0;
@@ -168,4 +169,147 @@ button{
     .heart {
         display: none;
     }
+
+}
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f6ff;
+}
+
+
+/* Header Section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.heart {
+    color: #5525a5;
+    font-size: 30px;
+}
+
+.logo h2 {
+    color: #5525a5;
+    font-size: 20px;
+}
+
+
+/* Navigation */
+.navbar {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #35205f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #8b55d9;
+}
+
+
+/* Header Buttons */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search {
+    color: #54249e;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.login-btn {
+    background-color: #5525a5;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* - Footer Section - */
+.site-footer {
+  background: #3b1a7a;
+  color: white;
+  padding: 18px 28px 12px;
+  border-radius: 0 0 12px 12px;
+  margin-top: 40px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.footer-heart {
+  font-size: 16px;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.follow-text {
+  font-weight: 600;
+}
+
+.social-icon {
+  width: 28px;
+  height: 28px;
+  background: white;
+  color: #3b1a7a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 10px;
 }
